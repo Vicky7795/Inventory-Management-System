@@ -45,7 +45,7 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/auth/**", "/api/auth/**").permitAll()
                 .requestMatchers("/h2-console/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**", "/api/suppliers/**", "/api/warehouses/**", "/api/inventory/**").hasAnyRole("ADMIN", "INVENTORY_MANAGER", "SALES_STAFF", "WAREHOUSE_STAFF")
                 .requestMatchers("/api/sales/**").hasAnyRole("ADMIN", "INVENTORY_MANAGER", "SALES_STAFF")
