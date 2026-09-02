@@ -1,0 +1,32 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: stocksense-backend
+  profiles:
+    active: default
+  datasource:
+    url: jdbc:h2:mem:stocksensedb;DB_CLOSE_DELAY=-1;MODE=MySQL;NON_KEYWORDS=USER,VALUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    secret: 9a2f8c4e7b1d6f3a5c8e2b4d6f9a1c3e5b7d9f2a4c6e8b1d3f5a7c9e1b3d5f7a
+    expiration-ms: 86400000 # 24 hours
+  forecast:
+    default-lead-time: 4
+    default-safety-stock: 10
