@@ -1,18 +1,15 @@
 services:
-  # Spring Boot Backend Service
+  # Spring Boot Backend Service (Docker container)
   - type: web
     name: stocksense-backend
-    env: java
-    buildCommand: ./mvnw clean package -DskipTests
-    startCommand: java -jar target/stocksense-backend-1.0.0.jar
+    env: docker
+    dockerfilePath: Dockerfile
     rootDir: backend
     envVars:
-      - key: JAVA_VERSION
-        value: 21
       - key: PORT
         value: 8080
 
-  # React Frontend Service
+  # React Frontend Service (Static Site)
   - type: web
     name: stocksense-frontend
     env: static
