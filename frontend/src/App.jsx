@@ -5,6 +5,7 @@ import { MainLayout } from './layouts/MainLayout';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 
 import { Login } from './pages/Login';
+import { Register } from './pages/Register';
 import { Dashboard } from './pages/Dashboard';
 import { ProductList } from './pages/ProductList';
 import { ProductDetails } from './pages/ProductDetails';
@@ -27,8 +28,9 @@ export const App = () => {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Public Route */}
+          {/* Public Routes */}
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
 
           {/* Protected Routes inside MainLayout */}
           <Route element={<ProtectedRoute />}>
